@@ -1,0 +1,14 @@
+<div class="col-md-8 offset-md-3">
+<h3>Open a New Account </h3>
+<form (ngSubmit)="onSubmit()">
+    <div class="from-group">
+        <label for="">Customer Name</label><br>
+        <input type="text" class="from-control" placeholder="Enter Customer Name" id="customerName" [(ngModel)]="account.customerName" name="customerName">
+    </div>
+    <div class="from-group">
+        <label for="">Account Balance</label><br>
+        <input type="text" class="from-control" placeholder="Enter Account BAlance" id="accountBalance" [(ngModel)]="account.accountBalance" name="accountBalance">
+    </div>
+    <button type="submit" class="btn btn-primary"> Open Account</button>
+</form>
+</div>

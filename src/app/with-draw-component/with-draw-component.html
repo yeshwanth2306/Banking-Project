@@ -1,0 +1,12 @@
+<div class="col-md-8 offset-md-3">
+    <h3>Withdrae Amount</h3>
+    <form (ngSubmit)="onSubmit()">
+        <div class="from-group"> 
+            <label >Withdraw Amount</label><br>
+            <input type="text" class="from-control" placeholder="Enter Amount to withdraw" id="accountBalance" [(ngModel)]="account.accountBalance" name="accountBalance">
+        </div>
+        <div style="margin-top: 10px;">
+            <button type="submit" class="btn btn-primary">Withdraw Amount</button>
+        </div>
+    </form>
+</div>

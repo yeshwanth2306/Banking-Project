@@ -1,0 +1,23 @@
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Account Number</th>
+            <th>Customer Name</th>
+            <th>Account Balance</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let account of accounts">
+            <td>{{account.accountNumber}}</td>
+            <td>{{account.customerName}}</td>
+            <td>{{account.accountBalance | currency:"INR"}}</td>
+            <td>
+                <button (click)="deposit(account.accountNumber)" class="btn btn-success">Deposit</button>
+                <button (click)="withdraw(account.accountNumber)" class="btn btn-primary" style="margin-left: 10px;">With Draw</button>
+                <button (click)="deleteAccount(account.accountNumber)" class="btn btn-danger" style="margin-left: 10px;">Delete</button>
+                <button (click)="viewAccount(account.accountNumber)" class="btn btn-info" style="margin-left: 10px;">View</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
