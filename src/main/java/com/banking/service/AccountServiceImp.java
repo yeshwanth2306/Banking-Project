@@ -24,12 +24,12 @@ public class AccountServiceImp implements AccountService {
 	}
 
 	@Override
-	public AccountDto getAccountByAccountNumber(long accountNumber) {
+	public AccountDto getAccountByAccountNumber(int accountNumber) {
 		Account acc = accountRepository.findById(accountNumber).orElseThrow(() -> new RuntimeException("Account does not Found"));
 		return AccountMapper.maoToAccountDto(acc);	}
 
 	@Override
-	public AccountDto deposit(Long accountNumber, double depositAmount) {
+	public AccountDto deposit(int accountNumber, double depositAmount) {
 		Account acc = accountRepository.findById(accountNumber).orElseThrow(() -> new RuntimeException("Account does not Found"));
 		double currentBalance = acc.getAccountBalance() + depositAmount;
 		acc.setAccountBalance(currentBalance);
@@ -38,7 +38,7 @@ public class AccountServiceImp implements AccountService {
 	}
 
 	@Override
-	public AccountDto withDraw(Long accountNumber, double withDrawAmount) {
+	public AccountDto withDraw(int accountNumber, double withDrawAmount) {
 		Account acc = accountRepository.findById(accountNumber).orElseThrow(() -> new RuntimeException("Account does not Found"));
 		if(acc.getAccountBalance()<withDrawAmount) {
 			throw new RuntimeException("Insufficient Amount");
@@ -55,7 +55,7 @@ public class AccountServiceImp implements AccountService {
 	}
 
 	@Override
-	public void deleteAccount(Long accountNumber) {
+	public void deleteAccount(int accountNumber) {
 		Account acc = accountRepository.findById(accountNumber).orElseThrow(() -> new RuntimeException("Account does not Found"));
 		accountRepository.delete(acc);
 	}

@@ -17,7 +17,7 @@ public class Account {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="account_number")
-	private Long accountNubmer;
+	private int accountNubmer;
 	@Column(name="customer_name")
 	private String customerName;
 	@Column(name="account_balance")

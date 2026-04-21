@@ -6,9 +6,9 @@ import com.banking.dto.AccountDto;
 
 public interface AccountService {
 	AccountDto openAccount(AccountDto accountDto);
-	AccountDto getAccountByAccountNumber(long accountNumber);
-	AccountDto deposit(Long accountNumber, double depositeAmount);
-	AccountDto withDraw(Long accountNumber,double withDrawAmount);
+	AccountDto getAccountByAccountNumber(int accountNumber);
+	AccountDto deposit(int accountNumber, double depositeAmount);
+	AccountDto withDraw(int accountNumber,double withDrawAmount);
 	List<AccountDto> getallAccounts();
-	void deleteAccount(Long accountNumber);
+	void deleteAccount(int accountNumber);
 }

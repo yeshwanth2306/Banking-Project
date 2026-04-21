@@ -1,5 +1,6 @@
 package com.banking.controller;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +21,7 @@ import com.banking.dto.AccountDto;
 import com.banking.service.AccountService;
 
 @RestController
-@CrossOrigin(origins="http://localhost/4200")
+@CrossOrigin(origins="http://localhost:4200")
 @RequestMapping("/api/accounts")
 public class AccountController {
 	@Autowired
@@ -32,19 +33,19 @@ public class AccountController {
 	}
 	
 	@GetMapping("/{accountNumber}")
-	public ResponseEntity<AccountDto> getAccountByNumber(@PathVariable Long accountNumber){
+	public ResponseEntity<AccountDto> getAccountByNumber(@PathVariable int accountNumber){
 		AccountDto accountDto = accountService.getAccountByAccountNumber(accountNumber);
 		return ResponseEntity.ok(accountDto);
 	}
 	
 	@PutMapping("/{accountNumber}/deposit")
-	public ResponseEntity<AccountDto> deposit(@PathVariable Long accountNumber,@RequestBody Map<String,Double> request){
+	public ResponseEntity<AccountDto> deposit(@PathVariable int accountNumber,@RequestBody Map<String,Double> request){
 		AccountDto accountDto= accountService.deposit(accountNumber, request.get("depositAmount"));
 		return ResponseEntity.ok(accountDto);
 	}
 	
 	@PutMapping("/{accountNumber}/withdraw")
-	public ResponseEntity<AccountDto> withDraw(@PathVariable long accountNumber,@RequestBody Map<String,Double> request){
+	public ResponseEntity<AccountDto> withDraw(@PathVariable int accountNumber,@RequestBody Map<String,Double> request){
 		AccountDto accountDto = accountService.withDraw(accountNumber,request.get("withDrawAmount"));
 		return ResponseEntity.ok(accountDto);	
 	}
@@ -56,9 +57,11 @@ public class AccountController {
 	}
 	
 	@DeleteMapping("/{accountNumber}")
-	public ResponseEntity<String> deleteAccount(@PathVariable Long accountNumber){
+	public ResponseEntity<Map<String,Boolean>> deleteAccount(@PathVariable int accountNumber){
 		accountService.deleteAccount(accountNumber);
-		return ResponseEntity.ok("Account Deleted");
+		Map<String,Boolean> response = new HashMap<String,Boolean>();
+		response.put("Delete",Boolean.TRUE);
+		return ResponseEntity.ok(response);
 		
 	}
 }
